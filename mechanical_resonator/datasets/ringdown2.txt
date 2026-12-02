@@ -1,0 +1,8 @@
+% Saved 2026-12-02 T 17:01:45 +0100
+Moku:Go Lock-in Amplifier
+Input 1, DC, 30 MHz, 1 MOhm, 0 dB, 10 Vpp
+Input 2, DC, 30 MHz, 1 MOhm, 0 dB, 10 Vpp
+Demodulation: Internal, 810.000 000 Hz, phase 0.000 000 deg
+Lowpass filter corner frequency 100 Hz (time constant 1.59 ms), slope 24 dB / octave
+Output 1 - R signal, +0.0 dB gain, invert off, offset 0.000 0 V, output enabled
+Output 2 - Demodulation signal, amplitude 10.000 Vpp, offset 0.000 0 V, output disabled

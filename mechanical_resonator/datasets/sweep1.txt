@@ -1,0 +1,7 @@
+% Saved 2026-12-02 T 16:48:41 +0100
+Moku:Go Frequency Response Analyzer
+Measurement mode: Input (dBm)
+Channel 1 (on), DC, 30 MHz, 1 MOhm, 10 Vpp, amplitude 100 mVpp (on), offset 0.000 0 V (off), phase 0.000 deg
+Channel 2 (off), DC, 30 MHz, 1 MOhm, 10 Vpp, amplitude 100 mVpp (on), offset 0.000 0 V (off), phase 0.000 deg
+Logarithmic sweep from 770.0000 Hz to 840.0000 Hz with 2,048 pts, dynamic amplitude mode off, measuring fundamental, delay compensation 935.0 ns (auto), normalization off
+Averaging time 20.0 ms, 1 cyc; Settling time 500 us, 1 cyc
