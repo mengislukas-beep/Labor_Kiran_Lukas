@@ -140,7 +140,7 @@ For this measurment we used the Lock-in Amplifier (LIA) to generate an output si
   caption: [
     Measured Data of the manual data from the LIA
   ],
-)
+) <dataaaa>
 
 == Data from Frequency Sweep
 We used the Moku:Go Frequency Response Analyser @mokugo to perform an automatic frequency sweep. We did two sweeps. For the first sweep we used a range from $770 "Hz"$ to $840 "Hz"$ with 2048 datapoints. We insured that $T_"filter" >> 1 / f$. Where $T_"filter"$ is the time the sweep rests on one frequency to measure its response and $f$ is the frequency. We used $20 "ms" = T_"filter" >> 1 / f_min = 1.3 "ms" >= 1 / f$. And a settling time of $0.5 "ms"$. The measured quantities are amplitude in dBm and the phase in degrees.
@@ -235,10 +235,70 @@ The second measurment has given:
 
 = Data Analysis
 == Manual LIA Data
-To determine the resonance frequency $omega_0$ and the dampening constant $Gamma$, we fitted curves in the data. We did this for the $R$ and the $Theta$ data. We used:
+To determine the resonance frequency $omega_0$ and the dampening constant $Gamma$, we fitted curves in the data. We did this for the $R$ and the $Theta$ data. From the manual @manual we have for $R$:
 $
-  R(omega) = 
+  R(omega) = (F_0 "/" m) / sqrt((omega_0^2 - omega^2)^2 + omega^2 Gamma^2)
+$ <manual_fit>
+We used $F_0 "/" m$, $omega_0$, and $Gamma$ as fit parameters and used SciPy curve_fit @SciPy_curve_fit to optimize the parameters. This gave the following values:
 $
+  omega_0 &= (808.96 pm 0.05) "Hz"
+  \
+  Gamma &= (99.9 pm 0.7) "s"^(-1)
+  \
+  F_0 "/" m &= (1138000 pm 6000) "m/s"^2
+$
+For $Theta$ we have from the manual @manual:
+$
+  Theta(omega) = tan^(-1)((omega Gamma) / (omega_0^2 - omega^2))
+$
+Since the data for the phase is in Volts and not normed, we used a fit function with additional parameters $a$ and $b$. Aswell as the fit parameters $omega_0$ and $Gamma$. The additional parameters $a$ and $b$ importantly do not change the values of $omega_0$ and $Gamma$.
+$
+  Theta(omega) = a tan^(-1)((omega Gamma) / (omega_0^2 - omega^2)) + b
+$ <manual_fit_phase>
+Again using SciPy curve_fit @SciPy_curve_fit we got:
+$
+  omega_0 &= (808 pm 1) "Hz"
+  \
+  Gamma &= (24 pm 3) "s"^(-1)
+  \
+  a &= (-0.163 pm 0.003)
+  \
+  b &= (-0.152 pm 0.003) "rad"
+$
+
+These values yield the following plots:
+#subpar.grid(
+  figure(
+    image(
+      "images/manual_res_curve.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: [
+      Datapoints of the measurment of R (see in @dataaaa) aswell as the fitted function of form @manual_fit. R is the polar representation in the LIA.
+    ],
+  ),
+
+  figure(
+    image(
+      "images/manual_res_curve_phase.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: 
+    [
+      Datapoints of $Theta$ (see in @dataaaa). And their fit curve of form @manual_fit_phase.
+    ],
+  ),
+  columns: (1fr, 1fr),
+  gutter: 15pt,
+  align: top,
+  caption: [
+    Fit curves of the manual measurment.
+  ],
+)
 
 == Data from Frequency Sweep
 
