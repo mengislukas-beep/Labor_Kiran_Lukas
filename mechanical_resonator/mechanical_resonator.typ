@@ -301,6 +301,16 @@ These values yield the following plots:
 )
 
 == Data from Frequency Sweep
+As a first step we transformed the data from $"dBm"$ to Volts $V$. To do this we used:
+$
+  V prop 10^("dBm"/20)
+$
+Where $"dBm"$ means the data in $"dBm"$ unit and $V$ the data in Volts. We only did $10^("dBm" / 20)$, since the proportional does not change the values of $omega_0$ and $Gamma$.
+
+
+We again used a fit function for the amplitude and a fit function for the phase to determine $omega_0$ and $Gamma$. We first determined the standart deviation around each point. This is to weigh the uncertain datapoints less in the fit. For the amplitude we did a Fourier transform of the data, and only kept the 120 (out of 2048) frequencys, which are absolutly the smallest. We then did the inverse Fourier, to get a function that is around the local mean of the data. We then substracted this function without the noise from the original data. This leaves just the noise. We then calculated the standart deviation around each point by going 50 points in each direction (so 100 points in total). This gives the local standart deviation around each point. We did not do this for points closer than 50 to the edges. We also did not consider these points in the fit. Since the data for the phase does not end in the same range as it started, the method with Fourier did not work well. We instead used a moving average over 20 data points around each point (not at the edges) to get the smooth signal. We again substracted the moving average from the raw data, to obtain only the noise. The exact calculation can be found in @python. We also plotted the noise and the noise free function in @more_plots. The local standart deviation of the points are used to weigh their significance in the fit.
+
+We 
 
 == Ringdown Data
 
@@ -323,5 +333,141 @@ These values yield the following plots:
 ```python
 
 ```
+== additional plots <more_plots>
+=== sweep 1 amplitude local standart deviation
+#subpar.grid(
+  figure(
+    image(
+      "images/sweep1_noise.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: [
+      Noise of sweep 1 amplitude. Orange curve is local standart deviation.
+    ],
+  ),
+
+  figure(
+    image(
+      "images/sweep1_cleaned.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: 
+    [
+      Sweep 1 amplitude. Original data with noise in blue. The cleaned signal in orange.
+    ],
+  ),
+  columns: (1fr, 1fr),
+  gutter: 15pt,
+  align: top,
+  caption: [
+    Plots to show the caluclation steps to determine the local standart deviation of points. This is sweep 1 of amplitude.
+  ],
+)
+
+=== sweep 1 phase local standart deviation
+#subpar.grid(
+  figure(
+    image(
+      "images/sweep1_noise_phase.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: [
+      Noise of sweep 1 phase. Orange curve is local standart deviation.
+    ],
+  ),
+
+  figure(
+    image(
+      "images/sweep1_cleaned_phase.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: 
+    [
+      Sweep 1 phase. Original data with noise in blue. The cleaned signal in orange.
+    ],
+  ),
+  columns: (1fr, 1fr),
+  gutter: 15pt,
+  align: top,
+  caption: [
+    Plots to show the caluclation steps to determine the local standart deviation of points. This is sweep 1 phase.
+  ],
+)
+
+=== sweep 2 amplitude local standart deviation
+#subpar.grid(
+  figure(
+    image(
+      "images/sweep2_noise.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: [
+      Noise of sweep 2 amplitude. Orange curve is local standart deviation.
+    ],
+  ),
+
+  figure(
+    image(
+      "images/sweep2_cleaned.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: 
+    [
+      Sweep 2 amplitude. Original data with noise in blue. The cleaned signal in orange.
+    ],
+  ),
+  columns: (1fr, 1fr),
+  gutter: 15pt,
+  align: top,
+  caption: [
+    Plots to show the caluclation steps to determine the local standart deviation of points. This is sweep 2 amplitude.
+  ],
+)
+
+=== sweep 2 phase local standart deviation
+#subpar.grid(
+  figure(
+    image(
+      "images/sweep2_noise_phase.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: [
+      Noise of sweep 2 phase. Orange curve is local standart deviation.
+    ],
+  ),
+
+  figure(
+    image(
+      "images/sweep2_cleaned_phase.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: 
+    [
+      Sweep 2 phase. Original data with noise in blue. The cleaned signal in orange.
+    ],
+  ),
+  columns: (1fr, 1fr),
+  gutter: 15pt,
+  align: top,
+  caption: [
+    Plots to show the caluclation steps to determine the local standart deviation of points. This is sweep 2 phase.
+  ],
+)
 
 = Error Propagation
