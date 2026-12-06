@@ -238,7 +238,7 @@ The second measurment has given:
 To determine the resonance frequency $omega_0$ and the dampening constant $Gamma$, we fitted curves in the data. We did this for the $R$ and the $Theta$ data. From the manual @manual we have for $R$:
 $
   R(omega) = (F_0 "/" m) / sqrt((omega_0^2 - omega^2)^2 + omega^2 Gamma^2)
-$ <manual_fit>
+$ <R_fit>
 We used $F_0 "/" m$, $omega_0$, and $Gamma$ as fit parameters and used SciPy curve_fit @SciPy_curve_fit to optimize the parameters. This gave the following values:
 $
   omega_0 &= (808.96 pm 0.05) "Hz"
@@ -254,7 +254,7 @@ $
 Since the data for the phase is in Volts and not normed, we used a fit function with additional parameters $a$ and $b$. Aswell as the fit parameters $omega_0$ and $Gamma$. The additional parameters $a$ and $b$ importantly do not change the values of $omega_0$ and $Gamma$.
 $
   Theta(omega) = a tan^(-1)((omega Gamma) / (omega_0^2 - omega^2)) + b
-$ <manual_fit_phase>
+$ <Theta_fit>
 Again using SciPy curve_fit @SciPy_curve_fit we got:
 $
   omega_0 &= (808 pm 1) "Hz"
@@ -276,7 +276,7 @@ These values yield the following plots:
       fit: "contain",
     ),
     caption: [
-      Datapoints of the measurment of R (see in @dataaaa) aswell as the fitted function of form @manual_fit. R is the polar representation in the LIA.
+      Datapoints of the measurment of R (see in @dataaaa) aswell as the fitted function of form @R_fit. R is the polar representation in the LIA.
     ],
   ),
 
@@ -289,7 +289,7 @@ These values yield the following plots:
     ),
     caption: 
     [
-      Datapoints of $Theta$ (see in @dataaaa). And their fit curve of form @manual_fit_phase.
+      Datapoints of $Theta$ (see in @dataaaa). And their fit curve of form @Theta_fit.
     ],
   ),
   columns: (1fr, 1fr),
@@ -310,7 +310,24 @@ Where $"dBm"$ means the data in $"dBm"$ unit and $V$ the data in Volts. We only 
 
 We again used a fit function for the amplitude and a fit function for the phase to determine $omega_0$ and $Gamma$. We first determined the standart deviation around each point. This is to weigh the uncertain datapoints less in the fit. For the amplitude we did a Fourier transform of the data, and only kept the 120 (out of 2048) frequencys, which are absolutly the smallest. We then did the inverse Fourier, to get a function that is around the local mean of the data. We then substracted this function without the noise from the original data. This leaves just the noise. We then calculated the standart deviation around each point by going 50 points in each direction (so 100 points in total). This gives the local standart deviation around each point. We did not do this for points closer than 50 to the edges. We also did not consider these points in the fit. Since the data for the phase does not end in the same range as it started, the method with Fourier did not work well. We instead used a moving average over 20 data points around each point (not at the edges) to get the smooth signal. We again substracted the moving average from the raw data, to obtain only the noise. The exact calculation can be found in @python. We also plotted the noise and the noise free function in @more_plots. The local standart deviation of the points are used to weigh their significance in the fit.
 
-We 
+We then used curve_fit @SciPy_curve_fit to obtain paramters for @R_fit and @Theta_fit. For the data of the Amplitude and using @R_fit. We got for the first sweep:
+$
+  omega_0 &= (810.168 pm 0.002) "Hz"
+  \
+  Gamma &= (19.44 pm 0.02) "s"^(-1)
+  \
+  F_0 "/" m &= (65480 pm 50) "m/s"^2
+$
+And using @Theta_fit and the phase data of the first sweep, we got:
+$
+  omega_0 &= (810.122 pm 0.002) "Hz"
+  \
+  Gamma &= (19.87 pm 0.04) "s"^(-1)
+  \
+  a &= (58.23 pm 0.04) "V/rad"
+  \
+  b &= (-56.41 pm 0.03) "V"
+$
 
 == Ringdown Data
 
