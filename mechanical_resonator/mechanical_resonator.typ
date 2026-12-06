@@ -234,6 +234,15 @@ The second measurment has given:
 )
 
 = Data Analysis
+== Manual LIA Data
+To determine the resonance frequency $omega_0$ and the dampening constant $Gamma$, we fitted curves in the data. We did this for the $R$ and the $Theta$ data. We used:
+$
+  R(omega) = 
+$
+
+== Data from Frequency Sweep
+
+== Ringdown Data
 
 = Discussion
 
