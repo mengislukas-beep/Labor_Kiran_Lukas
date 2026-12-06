@@ -215,6 +215,24 @@ For the second sweep we looked at frequencys from $800 "Hz"$ to $820 "Hz"$ with 
 
 == Ringdown Data
 
+For the ringdown, we used the LIA. We generated a signal of $810 "Hz"$ and connected it to the coil. The we turned the output off. We did this within the LIA software. We then measured, how the Amplitude dropped off. We again did two measurments. The first measurment has given:
+#figure(
+  image("images/ringdown1.png", width: 80%),
+
+  caption: [
+    First ringdown data. We only displayed the relevant time window. R is the polar representation in the LIA.
+  ],
+)
+
+The second measurment has given:
+#figure(
+  image("images/ringdown2.png", width: 80%),
+
+  caption: [
+    Second ringdown data. We only displayed the relevant time window. R is the polar representation in the LIA.
+  ],
+)
+
 = Data Analysis
 
 = Discussion
