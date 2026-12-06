@@ -247,7 +247,7 @@ $
   \
   F_0 "/" m &= (1138000 pm 6000) "m/s"^2
 $
-For $Theta$ we have from the manual @manual:
+For the errors we used curve_fit covariance matrix @SciPy_curve_fit. Since we inputed our errors from @dataaaa we used absolute_sigma = True. We did the same for the errors in the $Theta$ fit. For $Theta$ we have from the manual @manual:
 $
   Theta(omega) = tan^(-1)((omega Gamma) / (omega_0^2 - omega^2))
 $
@@ -261,9 +261,9 @@ $
   \
   Gamma &= (24 pm 3) "s"^(-1)
   \
-  a &= (-0.163 pm 0.003)
+  a &= (-0.163 pm 0.003) "V/rad"
   \
-  b &= (-0.152 pm 0.003) "rad"
+  b &= (-0.152 pm 0.003) "V"
 $
 
 These values yield the following plots:
