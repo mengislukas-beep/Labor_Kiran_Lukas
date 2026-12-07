@@ -215,7 +215,7 @@ For the second sweep we looked at frequencys from $800 "Hz"$ to $820 "Hz"$ with 
 
 == Ringdown Data
 
-For the ringdown, we used the LIA. We generated a signal of $810 "Hz"$ and connected it to the coil. The we turned the output off. We did this within the LIA software. We then measured, how the Amplitude dropped off. We again did two measurments. The first measurment has given:
+For the ringdown, we used the LIA. We generated a signal of $810 "Hz"$ and connected it to the coil. The we turned the output off. We did this within the LIA software. We then measured, how the Amplitude dropped off. We used the LIA polar representation to measure R. We again did two measurments. The first measurment has given:
 #figure(
   image("images/ringdown1.png", width: 80%),
 
@@ -308,7 +308,7 @@ $
 Where $"dBm"$ means the data in $"dBm"$ unit and $V$ the data in Volts. We only did $10^("dBm" / 20)$, since the proportional does not change the values of $omega_0$ and $Gamma$.
 
 
-We again used a fit function for the amplitude and a fit function for the phase to determine $omega_0$ and $Gamma$. We first determined the standart deviation around each point. This is to weigh the uncertain datapoints less in the fit. For the amplitude we did a Fourier transform of the data, and only kept the 120 (out of 2048) frequencys, which are absolutly the smallest. We then did the inverse Fourier, to get a function that is around the local mean of the data. We then substracted this function without the noise from the original data. This leaves just the noise. We then calculated the standart deviation around each point by going 50 points in each direction (so 100 points in total). This gives the local standart deviation around each point. We did not do this for points closer than 50 to the edges. We also did not consider these points in the fit. Since the data for the phase does not end in the same range as it started, the method with Fourier did not work well. We instead used a moving average over 20 data points around each point (not at the edges) to get the smooth signal. We again substracted the moving average from the raw data, to obtain only the noise. The exact calculation can be found in @python. We also plotted the noise and the noise free function in @more_plots. The local standart deviation of the points are used to weigh their significance in the fit.
+We again used a fit function for the amplitude and a fit function for the phase to determine $omega_0$ and $Gamma$. We first determined the standart deviation around each point. This is to weigh the uncertain datapoints less in the fit. For the amplitude we did a Fourier transform of the data, and only kept the 120 (out of 2048) frequencys, which are absolutly the smallest. We then did the inverse Fourier, to get a function that is around the local mean of the data. We then substracted this function without the noise from the original data. This leaves just the noise. We then calculated the standart deviation around each point by going 50 points in each direction (so 100 points in total). This gives the local standart deviation around each point. We did not do this for points closer than 50 to the edges. We also did not consider the points near the edges of the data in the fit (we cut 100 points from each side). Since the data for the phase does not end in the same range as it started, the method with Fourier did not work well. We instead used a moving average over 20 data points around each point (not at the edges) to get the smooth signal. We again substracted the moving average from the raw data, to obtain only the noise. The exact calculation can be found in @python. We also plotted the noise and the noise free function in @more_plots. The local standart deviation of the points are used to weigh their significance in the fit.
 
 We then used curve_fit @SciPy_curve_fit to obtain paramters for @R_fit and @Theta_fit. For the data of the Amplitude and using @R_fit. We got for the first sweep:
 $
@@ -328,8 +328,128 @@ $
   \
   b &= (-56.41 pm 0.03) "V"
 $
+Here we again used curve_fit covariance matrix @SciPy_curve_fit to obtain the uncertainties. We used absolute_sigma = False, since we did not have a predetermined error. This way the error is calculated from the uncertainty in the data itself. The fits give the following plots:
+
+#subpar.grid(
+  figure(
+    image(
+      "images/sweep1_fit.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: [
+      Datapoints of sweep 1 amplitude (blue). Fitted function of form @R_fit in orange.
+    ],
+  ),
+
+  figure(
+    image(
+      "images/sweep1_fit_phase.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: 
+    [
+      Datapoints of sweep 1 phase (blue). Fitted function of form @Theta_fit in orange.
+    ],
+  ),
+  columns: (1fr, 1fr),
+  gutter: 15pt,
+  align: top,
+  caption: [
+    Fit curves of sweep 1.
+  ],
+)
+
+We did the same analysis for the second sweep. We found:
+$
+  omega_0 &= (810.0765  pm 0.0004) "Hz"
+  \
+  Gamma &= (19.334 pm 0.006) "s"^(-1)
+  \
+  F_0 "/" m &= (65350 pm 10) "m/s"^2
+$
+And using @Theta_fit and the phase data of the second sweep, we got:
+$
+  omega_0 &= (810.0726 pm 0.0005) "Hz"
+  \
+  Gamma &= (19.43 pm 0.01) "s"^(-1)
+  \
+  a &= (57.96 pm 0.02) "V/rad"
+  \
+  b &= (-55.99 pm 0.01) "V"
+$
+The plotted data looks the following:
+
+#subpar.grid(
+  figure(
+    image(
+      "images/sweep2_fit.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: [
+      Datapoints of sweep 2 amplitude (blue). Fitted function of form @R_fit in orange.
+    ],
+  ),
+
+  figure(
+    image(
+      "images/sweep2_fit_phase.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: 
+    [
+      Datapoints of sweep 2 phase (blue). Fitted function of form @Theta_fit in orange.
+    ],
+  ),
+  columns: (1fr, 1fr),
+  gutter: 15pt,
+  align: top,
+  caption: [
+    Fit curves of sweep 2.
+  ],
+)
 
 == Ringdown Data
+From the differential equation, one can obtain a fit function for the ringdown. Below we did not consider an oscillating factor, since we are only interested in the Amplitude and not the current deflection of the oscillator. From the manual @manual we have:
+$
+  ddot(x) + k / m x + Gamma dot(x) = 0
+$
+With the Ansatz $x(t) = exp(lambda t)$ one gets:
+$
+  lambda^2 + k / m + Gamma lambda = 0
+  \
+  lambda_(1, 2) = (-Gamma pm sqrt(Gamma^2 - 4 k / m)) / 2
+$
+Then if we assume that the system is lightly dampened the root term becomes imagiary, which would produce a cosine or sinus factor. Thus we used:
+$
+  x(t) = x_0 e^(-Gamma / 2 t)
+$
+We also only used datapoints to fit the data, which are below 1.5 V. We did this such that the initial slow drop off is not considered (see @ringdown1_fit and @ringdown2_fit)
+
+#figure(
+  image("images/ringdown1_fit.png", width: 80%),
+
+  caption: [
+    First ringdown data. We only displayed the relevant time window. R is the polar representation in the LIA.
+  ],
+) <ringdown1_fit>
+
+The second measurment has given:
+#figure(
+  image("images/ringdown2_fit.png", width: 80%),
+
+  caption: [
+    Second ringdown data. We only displayed the relevant time window. R is the polar representation in the LIA.
+  ],
+) <ringdown2_fit>
+
 
 = Discussion
 
