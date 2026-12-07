@@ -520,18 +520,18 @@ All the results of the obtained values for $omega_0$ and $Gamma$ are listend in 
     table.cell(fill: rgb("#E8EDF3"))[
       *ringdown 1*
     ],
-    [$$],
-    [$$],
+    [-],
+    [$22.5 pm 0.1$],
 
     table.cell(fill: rgb("#E8EDF3"))[
       *ringdown 2*
     ],
-    [$$],
-    [$$],
+    [-],
+    [$22.6 pm 0.1$],
   ),
 
   caption: [
-    Summary of obtained values for $omega_0$ and $Gamma$.
+    Summary of obtained values for $omega_0$ and $Gamma$. The left column is the method how to obtain the values. The middle column are the values of the resonance frequency $omega_0$. The right column are the values of the dampening factor $Gamma$.
   ],
 ) <overview>
 
