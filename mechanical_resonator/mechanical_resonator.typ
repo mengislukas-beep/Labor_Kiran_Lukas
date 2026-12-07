@@ -268,6 +268,7 @@ $
 
 These values yield the following plots:
 #subpar.grid(
+  label: <manual_fit>,
   figure(
     image(
       "images/manual_res_curve.png",
@@ -536,6 +537,13 @@ All the results of the obtained values for $omega_0$ and $Gamma$ are listend in 
 ) <overview>
 
 = Discussion
+Overall the different methods to obtain $omega_0$ and $Gamma$ have yielded different values. Most of the $omega_0$ are not in the standart deviation of the other $omega_0$. The same goes for $Gamma$. Especially the $Gamma$ from the manual amplitude (see @overview) is more than 4 times larger, than all the other values. Then the values for the manual phase and both ringdown data sets, have produced values for $Gamma$, which lie $10% - 30%$ above all the $Gamma$ values obtained from the frequency sweep. This is outside the caluclated uncertainties. This points to some systematic errors.
+== Manual LIA Data
+A possible source of error is inaccurate measurment and human error. It is possible that we made a mistake whilst copying the data and writing it down. Namly we could wrongly read the number or maka a typing mistake whilst noting it down. Another source is the amount of measurments. Especially around the resonance frequency, the peak is very poorly explored. This can be seen well in @manual_fit. In @manual_fit the plot for the phase suggests, that we missed data on the peak. Such datapoints, could have larger Volt values and this would make $Gamma$ less and closer to the other results. ........
+
+== Data from Frequency Sweep
+
+== Ringdown Data
 
 = Conclusion
 
