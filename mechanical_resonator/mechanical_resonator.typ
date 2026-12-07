@@ -496,26 +496,26 @@ All the results of the obtained values for $omega_0$ and $Gamma$ are listend in 
     table.cell(fill: rgb("#E8EDF3"))[
       *sweep 1 amplitude*
     ],
-    [$$],
-    [$$],
+    [$810.168 pm 0.002$],
+    [$19.44 pm 0.02$],
 
     table.cell(fill: rgb("#E8EDF3"))[
       *sweep 1 phase*
     ],
-    [$$],
-    [$$],
+    [$810.122 pm 0.002$],
+    [$19.87 pm 0.04$],
 
     table.cell(fill: rgb("#E8EDF3"))[
       *sweep 2 amplitude*
     ],
-    [$$],
-    [$$],
+    [$810.0765 pm 0.0004$],
+    [$19.334 pm 0.006$],
 
     table.cell(fill: rgb("#E8EDF3"))[
       *sweep 2 phase*
     ],
-    [$$],
-    [$$],
+    [$810.0726 pm 0.0005$],
+    [$19.43 pm 0.01$],
 
     table.cell(fill: rgb("#E8EDF3"))[
       *ringdown 1*
