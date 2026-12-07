@@ -417,7 +417,7 @@ The plotted data looks the following:
 )
 
 == Ringdown Data
-From the differential equation, one can obtain a fit function for the ringdown. Below we did not consider an oscillating factor, since we are only interested in the Amplitude and not the current deflection of the oscillator. From the manual @manual we have:
+From the differential equation, one can obtain a fit function for the ringdown. Below we did not consider an oscillating factor, since we are only interested in the amplitude and not the current deflection of the oscillator. From the manual @manual we have:
 $
   ddot(x) + k / m x + Gamma dot(x) = 0
 $
@@ -431,25 +431,109 @@ Then if we assume that the system is lightly dampened the root term becomes imag
 $
   x(t) = x_0 e^(-Gamma / 2 t)
 $
-We also only used datapoints to fit the data, which are below 1.5 V. We did this such that the initial slow drop off is not considered (see @ringdown1_fit and @ringdown2_fit)
+We also only used datapoints to fit the data, which are below 1.5 V. We did this such that the initial slow drop off is not considered (see @ringdown1_fit and @ringdown2_fit). The first ringdown has given the values:
+$
+  Gamma &= (22.5 pm 0.1) "s"^(-1)
+  \
+  x_0 &= (280 pm 50) 10^9 V
+$
+And these values give the following plot:
 
 #figure(
   image("images/ringdown1_fit.png", width: 80%),
 
   caption: [
-    First ringdown data. We only displayed the relevant time window. R is the polar representation in the LIA.
+    First ringdown data (blue). Datapoints considered for fit (green). Fit function (orange).
   ],
 ) <ringdown1_fit>
 
-The second measurment has given:
+The second ringdown has given the values:
+$
+  Gamma &= (22.6 pm 0.1) "s"^(-1)
+  \
+  x_0 &= (30 pm 2) 10^6 V
+$
+And these values give the following plot:
 #figure(
   image("images/ringdown2_fit.png", width: 80%),
 
   caption: [
-    Second ringdown data. We only displayed the relevant time window. R is the polar representation in the LIA.
+    Second ringdown data (blue). Datapoints considered for fit (green). Fit function (orange).
   ],
 ) <ringdown2_fit>
 
+== Overview
+
+All the results of the obtained values for $omega_0$ and $Gamma$ are listend in @overview
+
+#figure(
+  table(
+    columns: 3,
+    align: center + horizon,
+    inset: (x: 9pt, y: 8pt),
+    stroke: 0.4pt + gray.lighten(40%),
+
+    [],
+    table.cell(fill: rgb("#E8EDF3"))[
+      *$omega_0$ [Hz]*
+    ],
+    table.cell(fill: rgb("#E8EDF3"))[
+      *$Gamma$ [$s^(-1)$]*
+    ],
+
+    table.cell(fill: rgb("#E8EDF3"))[
+      *manual amplitude*
+    ],
+    [$808.96 pm 0.05$],
+    [$99.9 pm 0.7$],
+
+    table.cell(fill: rgb("#E8EDF3"))[
+      *manual phase*
+    ],
+    [$808 pm 1$],
+    [$24 pm 3$],
+
+    table.cell(fill: rgb("#E8EDF3"))[
+      *sweep 1 amplitude*
+    ],
+    [$$],
+    [$$],
+
+    table.cell(fill: rgb("#E8EDF3"))[
+      *sweep 1 phase*
+    ],
+    [$$],
+    [$$],
+
+    table.cell(fill: rgb("#E8EDF3"))[
+      *sweep 2 amplitude*
+    ],
+    [$$],
+    [$$],
+
+    table.cell(fill: rgb("#E8EDF3"))[
+      *sweep 2 phase*
+    ],
+    [$$],
+    [$$],
+
+    table.cell(fill: rgb("#E8EDF3"))[
+      *ringdown 1*
+    ],
+    [$$],
+    [$$],
+
+    table.cell(fill: rgb("#E8EDF3"))[
+      *ringdown 2*
+    ],
+    [$$],
+    [$$],
+  ),
+
+  caption: [
+    Summary of obtained values for $omega_0$ and $Gamma$.
+  ],
+) <overview>
 
 = Discussion
 
