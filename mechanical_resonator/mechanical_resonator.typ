@@ -537,7 +537,10 @@ Overall the different methods to obtain $omega_0$ and $Gamma$ have yielded diffe
 == Manual LIA Data
 A possible source of error is inaccurate measurment and human error. It is possible that we made a mistake whilst copying the data and writing it down. Namly we could wrongly read the number or maka a typing mistake whilst noting it down. Another source is the amount of measurments. Especially around the resonance frequency, the peak is very poorly explored. This can be seen well in @manual_fit. In @manual_fit the plot for the phase suggests, that we missed data on the peak. Such datapoints, could have larger Volt values and this would make $Gamma$ less and closer to the other results. ........
 
+Phase reference points (far away from resonancae)
+
 == Data from Frequency Sweep
+Phase reference points (far away from resonancae)
 
 == Ringdown Data
 
