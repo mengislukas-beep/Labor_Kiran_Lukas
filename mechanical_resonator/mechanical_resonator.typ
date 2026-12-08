@@ -319,15 +319,13 @@ $
   \
   F_0 "/" m &= (65480 pm 50) "m/s"^2
 $
-And using @Theta_fit and the phase data of the first sweep, we got:
+This data has the phase shift in degrees. Thus we set $a$ in @Theta_fit to $a = (360 / (2 pi)) "deg/rad"$. With this fixed $a$ we got from @Theta_fit and using curve_fit @SciPy_curve_fit:
 $
-  omega_0 &= (810.122 pm 0.002) "Hz"
+  omega_0 &= (810.109 pm 0.002) "Hz"
   \
-  Gamma &= (19.87 pm 0.04) "s"^(-1)
+  Gamma &= (19.12 pm 0.03) "s"^(-1)
   \
-  a &= (58.23 pm 0.04) "V/rad"
-  \
-  b &= (-56.41 pm 0.03) "V"
+  b &= (-56.03 pm 0.04) "deg"
 $
 Here we again used curve_fit covariance matrix @SciPy_curve_fit to obtain the uncertainties. We used absolute_sigma = False, since we did not have a predetermined error. This way the error is calculated from the uncertainty in the data itself. The fits give the following plots:
 
@@ -372,15 +370,13 @@ $
   \
   F_0 "/" m &= (65350 pm 10) "m/s"^2
 $
-And using @Theta_fit and the phase data of the second sweep, we got:
+And using @Theta_fit and the phase data (again with $a = (360 / (2 pi)) "deg/rad"$) of the second sweep, we got:
 $
-  omega_0 &= (810.0726 pm 0.0005) "Hz"
+  omega_0 &= (810.0608 pm 0.0006) "Hz"
   \
-  Gamma &= (19.43 pm 0.01) "s"^(-1)
+  Gamma &= (19.049 pm 0.007) "s"^(-1)
   \
-  a &= (57.96 pm 0.02) "V/rad"
-  \
-  b &= (-55.99 pm 0.01) "V"
+  b &= (-55.65 pm 0.01) "deg"
 $
 The plotted data looks the following:
 
@@ -503,8 +499,8 @@ All the results of the obtained values for $omega_0$ and $Gamma$ are listend in 
     table.cell(fill: rgb("#E8EDF3"))[
       *sweep 1 phase*
     ],
-    [$810.122 pm 0.002$],
-    [$19.87 pm 0.04$],
+    [$810.109 pm 0.002$],
+    [$19.12 pm 0.03$],
 
     table.cell(fill: rgb("#E8EDF3"))[
       *sweep 2 amplitude*
@@ -515,8 +511,8 @@ All the results of the obtained values for $omega_0$ and $Gamma$ are listend in 
     table.cell(fill: rgb("#E8EDF3"))[
       *sweep 2 phase*
     ],
-    [$810.0726 pm 0.0005$],
-    [$19.43 pm 0.01$],
+    [$810.0608 pm 0.0006$],
+    [$19.049 pm 0.007$],
 
     table.cell(fill: rgb("#E8EDF3"))[
       *ringdown 1*
