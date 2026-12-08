@@ -13,7 +13,7 @@
 
   #text(size: 11pt)[
     Lukas Mengis, Kiran Suda \
-    11 December 2026
+    08 December 2026
   ]
 ]
 
@@ -37,7 +37,7 @@
 
 = Results
 == Manual LIA Data
-For this measurment we used the Lock-in Amplifier (LIA) to generate an output signal at different frequencys and with $V_"pp" = 10 V$. We then measured the $X, Y$ quadratures, aswell as their polar representation in terms of $R, Theta$. By observing the fluctuations in Voltage, we estimated $sigma_X = sigma_Y = sigma_R = sigma_Theta = 10 "mV"$.
+For this measurment we used the Lock-in Amplifier (LIA) to generate an output signal at different frequencys and with $V_"pp" = 10 V$. We then measured the $X, Y$ quadratures, aswell as their polar representation in terms of $R, Theta$. By observing the fluctuations in Voltage, we estimated $sigma_X = sigma_Y = sigma_R = sigma_Theta = 10 "mV"$. As settings for the LIA we used Gain is $0 "dB"$, Low-Pass-Filter is $100 "Hz"$ and $24 "dB/octave"$.
 
 #figure(
   table(
@@ -215,7 +215,7 @@ For the second sweep we looked at frequencys from $800 "Hz"$ to $820 "Hz"$ with 
 
 == Ringdown Data
 
-For the ringdown, we used the LIA. We generated a signal of $810 "Hz"$ and connected it to the coil. The we turned the output off. We did this within the LIA software. We then measured, how the Amplitude dropped off. We used the LIA polar representation to measure R. We again did two measurments. The first measurment has given:
+For the ringdown, we used the LIA. We generated a signal of $810 "Hz"$ and connected it to the coil. The we turned the output off. We did this within the LIA software. By clicking the Out 2 buttton. This turns of the signal from the auxiliry output of the LIA. We then measured, how the Amplitude dropped off. We used the LIA polar representation to measure R. We used an amplitude of $10V_"pp"$ and a Low-Pass-Filter at $100 "Hz"$ and $24 "dB/octave"$. The Gain is at $0$. We again did two measurments. The first measurment has given:
 #figure(
   image("images/ringdown1.png", width: 80%),
 
@@ -308,8 +308,7 @@ $
 $
 Where $"dBm"$ means the data in $"dBm"$ unit and $V$ the data in Volts. We only did $10^("dBm" / 20)$, since the proportional does not change the values of $omega_0$ and $Gamma$.
 
-
-We again used a fit function for the amplitude and a fit function for the phase to determine $omega_0$ and $Gamma$. We first determined the standart deviation around each point. This is to weigh the uncertain datapoints less in the fit. For the amplitude we did a Fourier transform of the data, and only kept the 120 (out of 2048) frequencys, which are absolutly the smallest. We then did the inverse Fourier, to get a function that is around the local mean of the data. We then substracted this function without the noise from the original data. This leaves just the noise. We then calculated the standart deviation around each point by going 50 points in each direction (so 100 points in total). This gives the local standart deviation around each point. We did not do this for points closer than 50 to the edges. We also did not consider the points near the edges of the data in the fit (we cut 100 points from each side). Since the data for the phase does not end in the same range as it started, the method with Fourier did not work well. We instead used a moving average over 20 data points around each point (not at the edges) to get the smooth signal. We again substracted the moving average from the raw data, to obtain only the noise. The exact calculation can be found in @python. We also plotted the noise and the noise free function in @more_plots. The local standart deviation of the points are used to weigh their significance in the fit.
+We again used a fit function for the amplitude and a fit function for the phase to determine $omega_0$ and $Gamma$. Before that we determined the standart deviation around each point. This is to weigh the uncertain datapoints less in the fit. For the amplitude we did a Fourier transform of the data, and only kept the 120 (out of 2048) frequencys, which are absolutly the lowest. We then did the inverse Fourier, to get a function that is around the local mean of the data. We then substracted this function without the noise from the original data. This leaves just the noise. We then calculated the standart deviation around each point by going 50 points in each direction (so 100 points in total). This gives the local standart deviation around each point. We did not do this for points closer than 50 to the edges. We also did not consider the points near the edges of the data in the fit (we cut 100 points from each side). Since the data for the phase does not end in the same range as it started, the method with Fourier did not work well. We instead used a moving average over 20 data points around each point (not at the edges) to get the smooth signal. We again substracted the moving average from the raw data, to obtain only the noise. The exact calculation can be found in @python. We also plotted the noise and the noise free function in @more_plots. The local standart deviation of the points are used to weigh their significance in the fit.
 
 We then used curve_fit @SciPy_curve_fit to obtain paramters for @R_fit and @Theta_fit. For the data of the Amplitude and using @R_fit. We got for the first sweep:
 $
@@ -533,7 +532,7 @@ All the results of the obtained values for $omega_0$ and $Gamma$ are listend in 
 ) <overview>
 
 = Discussion
-Overall the different methods to obtain $omega_0$ and $Gamma$ have yielded different values. Most of the $omega_0$ are not in the standart deviation of the other $omega_0$. The same goes for $Gamma$. Especially the $Gamma$ from the manual amplitude (see @overview) is more than 4 times larger, than all the other values. Then the values for the manual phase and both ringdown data sets, have produced values for $Gamma$, which lie $10% - 30%$ above all the $Gamma$ values obtained from the frequency sweep. This is outside the caluclated uncertainties. This points to some systematic errors. Systematic error in all experiments could be changes in measurments due to internal resistance, for example in the cabels. Also heating up of the materials, oscillator and cercuits. However we think that these effects are very minor and other effects cause the main errors.
+Overall the different methods to obtain $omega_0$ and $Gamma$ have yielded different values. Most of the $omega_0$ are not in the standart deviation of the other $omega_0$. The same goes for $Gamma$. Especially the $Gamma$ from the manual amplitude (see @overview) is more than 4 times larger, than all the other values. Then the values for the manual phase and both ringdown data sets, have produced values for $Gamma$, which lie $10% - 30%$ above all the $Gamma$ values obtained from the frequency sweeps. This is outside the caluclated uncertainties. This points to some systematic errors. Systematic errors in all experiments could be changes in measurments due to internal resistance, for example in the cabels. Also heating up of the materials, oscillator and cercuits can cause errors. However we think that these effects are very minor and other effects cause the main errors. The calculated standart deviations of the sweeps and ringdowns only depend on the data itself. Therefore they are very small and do not take any other error into account.
 == Manual LIA Data <disc_manual>
 A possible source of error is inaccurate measurment and human error. It is possible that we made a mistake whilst copying the data and writing it down. Namly we could wrongly read the number or maka a typing mistake whilst noting it down. Another source is the amount of measurments. Especially around the resonance frequency, the peak is very poorly explored. This can be seen well in @manual_fit. In @manual_fit the plot for the phase suggests, that we missed data on the peak. Such datapoints, could have larger Volt values and this would make $Gamma$ less and closer to the other results. We did a curve_fit @SciPy_curve_fit with a fixed value for $Gamma$ at $Gamma = 19.3 "s"^(-1)$. This yielded the following plot:
 #figure(
