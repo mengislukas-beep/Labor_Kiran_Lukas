@@ -142,7 +142,7 @@ For this measurment we used the Lock-in Amplifier (LIA) to generate an output si
   ],
 ) <dataaaa>
 
-== Data from Frequency Sweep
+== Data from Frequency Sweep <res_freq_sweep>
 We used the Moku:Go Frequency Response Analyser @mokugo to perform an automatic frequency sweep. We did two sweeps. For the first sweep we used a range from $770 "Hz"$ to $840 "Hz"$ with 2048 datapoints. We insured that $T_"filter" >> 1 / f$. Where $T_"filter"$ is the time the sweep rests on one frequency to measure its response and $f$ is the frequency. We used $20 "ms" = T_"filter" >> 1 / f_min = 1.3 "ms" >= 1 / f$. And a settling time of $0.5 "ms"$. The measured quantities are amplitude in dBm and the phase in degrees.
 
 #subpar.grid(
@@ -533,16 +533,23 @@ All the results of the obtained values for $omega_0$ and $Gamma$ are listend in 
 ) <overview>
 
 = Discussion
-Overall the different methods to obtain $omega_0$ and $Gamma$ have yielded different values. Most of the $omega_0$ are not in the standart deviation of the other $omega_0$. The same goes for $Gamma$. Especially the $Gamma$ from the manual amplitude (see @overview) is more than 4 times larger, than all the other values. Then the values for the manual phase and both ringdown data sets, have produced values for $Gamma$, which lie $10% - 30%$ above all the $Gamma$ values obtained from the frequency sweep. This is outside the caluclated uncertainties. This points to some systematic errors.
-== Manual LIA Data
-A possible source of error is inaccurate measurment and human error. It is possible that we made a mistake whilst copying the data and writing it down. Namly we could wrongly read the number or maka a typing mistake whilst noting it down. Another source is the amount of measurments. Especially around the resonance frequency, the peak is very poorly explored. This can be seen well in @manual_fit. In @manual_fit the plot for the phase suggests, that we missed data on the peak. Such datapoints, could have larger Volt values and this would make $Gamma$ less and closer to the other results. ........
+Overall the different methods to obtain $omega_0$ and $Gamma$ have yielded different values. Most of the $omega_0$ are not in the standart deviation of the other $omega_0$. The same goes for $Gamma$. Especially the $Gamma$ from the manual amplitude (see @overview) is more than 4 times larger, than all the other values. Then the values for the manual phase and both ringdown data sets, have produced values for $Gamma$, which lie $10% - 30%$ above all the $Gamma$ values obtained from the frequency sweep. This is outside the caluclated uncertainties. This points to some systematic errors. Systematic error in all experiments could be changes in measurments due to internal resistance, for example in the cabels. Also heating up of the materials, oscillator and cercuits. However we think that these effects are very minor and other effects cause the main errors.
+== Manual LIA Data <disc_manual>
+A possible source of error is inaccurate measurment and human error. It is possible that we made a mistake whilst copying the data and writing it down. Namly we could wrongly read the number or maka a typing mistake whilst noting it down. Another source is the amount of measurments. Especially around the resonance frequency, the peak is very poorly explored. This can be seen well in @manual_fit. In @manual_fit the plot for the phase suggests, that we missed data on the peak. Such datapoints, could have larger Volt values and this would make $Gamma$ less and closer to the other results. We did a curve_fit @SciPy_curve_fit with a fixed value for $Gamma$ at $Gamma = 19.3 "s"^(-1)$. This yielded the following plot:
+#figure(
+  image("images/manual_res_curve_fixed.png", width: 70%),
 
-Phase reference points (far away from resonancae)
+  caption: [
+    Curve fit @SciPy_curve_fit of manual amplitude data. The fit function was @R_fit with a fixed $Gamma$ at $Gamma = 19.2 "s"^(-1)$. (resulting parameters: $F_0 "/" m = (486000 pm 1000) "m/s"^2$ and $omega_0 = 807.561 pm 0.009 "Hz"$)
+  ],
+)
+This fit does not match the datapoints well and indicates, that the datapoints have been measured without sufficient accuracy. To improve on this in future experiments, we would measure more points close to $omega_0$ and with more care. For the phase we would additionaly measure reference points far away from $omega_0$ in eighter direction. This way we would know which voltage difference would correspond to a difference in $pi$ in radians. This would allow a conversion from the phase in voltage to radians without having to use the additional fit parameters $a$ and $b$ in @Theta_fit. Additionaly we think that a better understanding of the LIA components would help in future experiments. Although we knew the working principle of the LIA, we were not sure how to set certain settings. An example for this would be the value for the Low-Pass-Filter, or if there is any difference when using different driving Voltages (we used $10 V_"pp"$).
 
 == Data from Frequency Sweep
-Phase reference points (far away from resonancae)
+Systematic errors in the frequency sweeps could also be that certain settings were not right. Although we justified setting the averaging time $T_"filter" = 20 "ms"$ in @res_freq_sweep we were not sure what to use for the settling time. Also we noticed, that if we touched the table during the sweep, we could see a spike in the recorded data. Thus another source of error could be shocks to the system. To avoid this in the future, we would pay more attention to not interact with the oscillator in any way during the data collection (except the software).
 
 == Ringdown Data
+In the ringdown data we noticed that both datasets have a small dip a bit under 0.5 volts. In ringdown 1 it is only 1 datapoint and in ringdown 2 it is 2 datapoints. We do not know why this is. Both ringdown experiments yield a higher result for $Gamma$ than the sweeps. It is possible that the current was not instantly cut off. This is also indicated by the ringdown curves. Namely that at the beginning in the drop off it is smooth and not instant. However this would make $Gamma$ go smaller and not bigger in the measurment. So this would create an opposite error, so this cannot be the explenation. Another source of error could be that we did not drive the oscillater at its exact resonance frequency. Close to resonance a small difference in frequency can already have a big effect on the measurment. In future experiments we would try to already do a bit of analysis before the ringdown, in order to determine a more accurate estimation of $omega_0$. Additionaly it might be worth doing ringdown experiments with slightly different driving frequencys. Again the settings of the LIA could also create some errors, as discussed in @disc_manual.
 
 = Conclusion
 
