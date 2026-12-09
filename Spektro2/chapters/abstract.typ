@@ -1,6 +1,5 @@
 #import "../../style.typ": *
 
-#show: reff
 
 
 // cSpell:locale en
