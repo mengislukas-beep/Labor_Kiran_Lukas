@@ -10,6 +10,8 @@ The equipment used for the calibration were the spectrometer with the dial to ad
 
 
 
+
+
 #figure(
   image("expermiment.png", width: 80%, height: 25%),
 

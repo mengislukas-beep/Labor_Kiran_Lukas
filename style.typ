@@ -50,7 +50,17 @@
   })
 
   body
+
+
+
+
+  
 }
+
+
+
+
+
 
 #let reff(body) = {
   // Referenzen im Vorschaumodus
@@ -66,6 +76,8 @@
   }
   body
 }
+
+
 
 #show heading.where(level: 1): it => {
   let num = if it.numbering != none { it.numbering + h(0.6em) } else { [] }

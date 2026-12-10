@@ -71,108 +71,48 @@ In the first part of the experiment we manually measured the $X,Y$ quadratures a
 == Manual LIA Data
 For this measurement we used the Lock-in Amplifier (LIA) to generate an output signal at different frequency and with $V_"pp" = 10 V$. We then measured the $X, Y$ quadratures, as well as their polar representation in terms of $R, Theta$. By observing the fluctuations in Voltage, we estimated $sigma_X = sigma_Y = sigma_R = sigma_Theta = 10 "mV"$. As settings for the LIA we used Gain is $0 "dB"$, Low-Pass-Filter is $100 "Hz"$ and $24 "dB/octave"$.
 
+
+
 #figure(
   table(
-    columns: 15,
-    align: center + horizon,
-    inset: (x: 9pt, y: 8pt),
-    stroke: 0.4pt + gray.lighten(40%),
+    columns: (auto, auto, auto, auto, auto),
+    align: right + horizon,
+    inset: (x: 14pt, y: 4pt),
+    stroke: none,
+    fill: (_, row) => if row == 0 {
+      rgb("#E8EDF3")
+    } else if calc.odd(row) {
+      rgb("#F5F7FA")
+    },
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *frequency [Hz]*
-    ],
-    [750],
-    [770],
-    [780],
-    [790],
-    [795],
-    [800],
-    [805],
-    [810],
-    [815],
-    [820],
-    [830],
-    [850],
-    [870],
-    [900],
+    table.header(
+      [*$f$ (Hz)*],
+      [*$X$ (mV)*],
+      [*$Y$ (mV)*],
+      [*$R$ (mV)*],
+      [*$Theta$ (mV)*],
+    ),
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *X [mV]*
-    ],
-    [$217 pm 10$],
-    [$334 pm 10$],
-    [$452 pm 10$],
-    [$695 pm 10$],
-    [$950 pm 10$],
-    [$1475 pm 10$],
-    [$2005 pm 10$],
-    [$-181 pm 10$],
-    [$-1158 pm 10$],
-    [$-933 pm 10$],
-    [$-556 pm 10$],
-    [$-305 pm 10$],
-    [$-218 pm 10$],
-    [$-149 pm 10$],
-
-    table.cell(fill: rgb("#E8EDF3"))[
-      *Y [mV]*
-    ],
-    [$158 pm 10$],
-    [$227 pm 10$],
-    [$293 pm 10$],
-    [$415 pm 10$],
-    [$525 pm 10$],
-    [$689 pm 10$],
-    [$325 pm 10$],
-    [$-2096 pm 10$],
-    [$-1499 pm 10$],
-    [$-936 pm 10$],
-    [$-460 pm 10$],
-    [$-221 pm 10$],
-    [$-143 pm 10$],
-    [$-90 pm 10$],
-
-    table.cell(fill: rgb("#E8EDF3"))[
-      *R [mV]*
-    ],
-    [$269 pm 10$],
-    [$404 pm 10$],
-    [$538 pm 10$],
-    [$810 pm 10$],
-    [$1086 pm 10$],
-    [$1631 pm 10$],
-    [$2047 pm 10$],
-    [$2105 pm 10$],
-    [$1895 pm 10$],
-    [$1324 pm 10$],
-    [$723 pm 10$],
-    [$383 pm 10$],
-    [$261 pm 10$],
-    [$175 pm 10$],
-
-    table.cell(fill: rgb("#E8EDF3"))[
-      *$Theta$ [mV]*
-    ],
-    [$100 pm 10$],
-    [$95 pm 10$],
-    [$91 pm 10$],
-    [$86 pm 10$],
-    [$80 pm 10$],
-    [$69 pm 10$],
-    [$24 pm 10$],
-    [$-265 pm 10$],
-    [$-355 pm 10$],
-    [$-375 pm 10$],
-    [$-390 pm 10$],
-    [$-402 pm 10$],
-    [$-407 pm 10$],
-    [$-414 pm 10$],
+    [750], [217],   [158],   [269],  [100],
+    [770], [334],   [227],   [404],  [95],
+    [780], [452],   [293],   [538],  [91],
+    [790], [695],   [415],   [810],  [86],
+    [795], [950],   [525],   [1086], [80],
+    [800], [1475],  [689],   [1631], [69],
+    [805], [2005],  [325],   [2047], [24],
+    [810], [−181],  [−2096], [2105], [−265],
+    [815], [−1158], [−1499], [1895], [−355],
+    [820], [−933],  [−936],  [1324], [−375],
+    [830], [−556],  [−460],  [723],  [−390],
+    [850], [−305],  [−221],  [383],  [−402],
+    [870], [−218],  [−143],  [261],  [−407],
+    [900], [−149],  [−90],   [175],  [−414],
   ),
-
   caption: [
-    Measured Data of the manual data from the LIA
+    Manual lock-in amplifier measurements. The uncertainty of each
+    voltage reading is $plus.minus 10$ mV.
   ],
-) <dataaaa>
+)<dataaaa>
 
 == Data from Frequency Sweep <res_freq_sweep>
 We used the Moku:Go Frequency Response Analyzer @mokugo to perform an automatic frequency sweep. We did two sweeps. For the first sweep we used a range from $770 "Hz"$ to $840 "Hz"$ with 2048 datapoints. We insured that $T_"filter" >> 1 / f$. Where $T_"filter"$ is the time the sweep rests on one frequency to measure its response and $f$ is the frequency. We used $20 "ms" = T_"filter" >> 1 / f_min = 1.3 "ms" >= 1 / f$. And a settling time of $0.5 "ms"$. The measured quantities are amplitude in dBm and the phase in degrees.
@@ -568,7 +508,7 @@ Overall the different methods to obtain $omega_0$ and $Gamma$ have yielded diffe
 == Manual LIA Data <disc_manual>
 A possible source of error is inaccurate measurement and human error. It is possible that we made a mistake whilst copying the data and writing it down. Namely we could wrongly read the number or make a typing mistake whilst noting it down. Another source is the amount of measurements. Especially around the resonance frequency, the peak is very poorly explored. This can be seen well in @manual_fit. In @manual_fit the plot for the phase suggests, that we missed data on the peak. Such datapoints, could have larger Volt values and this would make $Gamma$ less and closer to the other results. We did a curve_fit @SciPy_curve_fit with a fixed value for $Gamma$ at $Gamma = 19.3 "s"^(-1)$. This yielded the following plot:
 #figure(
-  image("images/manual_res_curve_fixed.png", width: 70%),
+  image("images/manual_res_curve_fixed.png", width: 60%),
 
   caption: [
     Curve fit @SciPy_curve_fit of manual amplitude data. The fit function was @R_fit with a fixed $Gamma$ at $Gamma = 19.2 "s"^(-1)$. (resulting parameters: $F_0 "/" m = (486000 pm 1000) "m/s"^2$ and $omega_0 = 807.561 pm 0.009 "Hz"$)
@@ -584,6 +524,9 @@ In the ringdown data we noticed that both datasets have a small dip a bit under 
 
 = Conclusion
 
+
+
+
 #pagebreak()
 
 #bibliography("sources.bib")
@@ -596,9 +539,17 @@ In the ringdown data we noticed that both datasets have a small dip a bit under 
 
 = Appendix
 == python skript <python>
-```python
 
-```
+
+#include "chapters/python.typ"
+
+
+
+
+
+
+
+
 == additional plots <more_plots>
 === sweep 1 amplitude local standart deviation
 #subpar.grid(
