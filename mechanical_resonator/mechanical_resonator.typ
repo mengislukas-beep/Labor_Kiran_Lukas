@@ -2,14 +2,15 @@
 #import "@preview/subpar:0.2.2"
 #show: setup
 
-#set document(title: "Mechanical Resonator")
+#set document(title: "")
 #set text(lang: "en", region: "GB")
 
 // cSpell:locale en
 
 #align(center)[
   #text(size: 15pt, weight: "bold")[
-    title
+    Analyzing a mechanical Resonator using Moku:Go.
+    
   ]
 
   #v(0.8em)
@@ -30,13 +31,41 @@
 
 #align(center)[
   #text[
-    
+    In this experiment we want to analyze determine the resonance frequency of a mechanical resonator. To analyze the data we are using the Moku:Go application. The main goal of this experiment is not the actual experiment but rather get an understanding and intuition about the setup and the Moku:Go app. In the end we were able to determine and plot the phase-shift and amplitude at different driving frequencies. The shape of the graphs reassembled what one would expect knowing the basics theory of waves resonance frequency. We measured the highest amplitude at around $approx 810$ Hz. This is roughly the resonance frequency at which the phase shift was $approx 0^°$. This is exactly what we expected. In the second part of the experiment we turned off the driving frequency at resonance frequency and used the experimental data to estimate the dampening factor. By making dome assumption we got a dampening factor of $ Gamma approx 22.5$ $s^(-1)$. 
   ]
 ]
 
 = Introduction
+Resonance is something we experience everyday life, whether it's  by playing an instrument or playing with a yo-yo.  If we want to achieve the desired effect we often have to drive the system in the right frequency. Such a  simplified system (driven, damped harmonic oscillator) can be expressed by a differential equality:
+$
+  dot.double(x) + Gamma dot(x) +   k/m x = F_0 cos(omega)
+$
+This can be solved for this can be solved for the general solution of $X(omega)$ the amplitude and $phi(omega)$ the phase shift depending of $omega$
+$
+  => X(omega) =  (F_0 slash m)/sqrt((omega_0^2 -omega^2) + omega^2 Gamma^2) quadd  "and" quadd phi(omega) = tan^(-1) ((omega Gamma)/(omega_0^2 - omega^2))
+$<eins>
+with
+$
+  omega_0 = sqrt(k/m)
+$<zwei>
+These are the main equations we will use for this experiment. 
+In the end we want to compare the theoretical graphs resulting from @eins and @zwei with the experimental values measured with the Moku:Go application.
 
 = Experiment
+The mechanical resonator of this experiment is a cantilever which is attached  only on one  side and can therefore freely oscillate. The vibrations of the cantilever can be driven by  a coil by changing the magnetic field with a certain frequency. A piezo element is connected to the cantilever which then amplifies the signal and can then be analyzed with Moku:Go. Moku:Go has input chanel 1 and 2 and output 1 and 2. In the Moku:Go application we are abe to change the driven frequency and then compare it with the frequency of coming from the piezo element. \
+
+#figure(
+  image("images/aufbau.png", width: 80%),
+  caption: [
+    The mechanical cantilever (i) mounted on a piezo element (ii) on a cylinder. This resulting signal get amplified by the amplifier (iii) and then read out with Moku:Go. The vibration can be driven magnetically with a coil (iv). @manual 
+    
+  ]
+)
+In the first part of the experiment we manually measured the $X,Y$ quadratures as well as their polar representation $R, Theta$. With this we could estimate the range in which the resonance frequency has to be. We then made frequency sweep of the estimated range. This was done by a Moku:Go frequency Response Analyzer @mokugo. This application produced us amplitude dataset and a phase shift dataset over the chosen range of the driven frequency. This allowed us to more precisely determine the resonance frequency. As a last step we did the ringdown experiment which means turning off the driven frequency and then measuring how the amplitude evolves in time. 
+
+
+
+
 
 = Results
 == Manual LIA Data
