@@ -31,7 +31,7 @@
 
 #align(center)[
   #text[
-    In this experiment we want to analyze determine the resonance frequency of a mechanical resonator. To analyze the data we are using the Moku:Go application. The main goal of this experiment is not the actual experiment but rather get an understanding and intuition about the setup and the Moku:Go app. In the end we were able to determine and plot the phase-shift and amplitude at different driving frequencies. The shape of the graphs reassembled what one would expect knowing the basics theory of waves resonance frequency. We measured the highest amplitude at around $approx 810$ Hz. This is roughly the resonance frequency at which the phase shift was $approx 0^°$. This is exactly what we expected. In the second part of the experiment we turned off the driving frequency at resonance frequency and used the experimental data to estimate the dampening factor. By making dome assumption we got a dampening factor of $ Gamma approx 22.5$ $s^(-1)$. 
+    In this experiment we want to analyze determine the resonance frequency of a mechanical resonator. To analyze the data we are using the Moku:Go application. The main goal of this experiment is not the actual experiment but rather get an understanding and intuition about the setup and the Moku:Go app. In the end we were able to determine and plot the phase-shift and amplitude at different driving frequencies. The shape of the graphs reassembled what one would expect knowing the basics theory of waves resonance frequency. We measured the highest amplitude at around $approx 810$ Hz. This is roughly the resonance frequency at which the phase shift was $approx 0^°$. This is exactly what we expected. In the second part of the experiment we turned off the driving frequency at resonance frequency and used the experimental data to estimate the dampening factor. By making some assumption we got a dampening factor of $ Gamma approx 22.5$ $s^(-1)$. 
   ]
 ]
 
@@ -290,7 +290,7 @@ $
   \
   F_0 "/" m &= (65480 pm 50) "m/s"^2
 $
-This data has the phase shift in degrees. Thus we set $a$ in @Theta_fit to $a = (360 / (2 pi)) "deg/rad"$. With this fixed $a$ we got from @Theta_fit and using curve_fit @SciPy_curve_fit:
+The errors come from the curve_fit covariance matrix. Here we used absolute_sigma = False. This data has the phase shift in degrees. Thus we set $a$ in @Theta_fit to $a = (360 / (2 pi)) "deg/rad"$. With this fixed $a$ we got from @Theta_fit and using curve_fit @SciPy_curve_fit:
 $
   omega_0 &= (810.109 pm 0.002) "Hz"
   \
@@ -405,7 +405,7 @@ $
   \
   x_0 &= (280 pm 50) 10^9 V
 $
-And these values give the following plot:
+The errors come again from the curve_fit covariance matrix with absolute_sigma = Fasle. And these values give the following plot:
 
 #figure(
   image("images/ringdown1_fit.png", width: 80%),
