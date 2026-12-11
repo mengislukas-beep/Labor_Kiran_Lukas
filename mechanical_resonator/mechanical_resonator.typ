@@ -55,7 +55,7 @@ In the end we want to compare the theoretical graphs resulting from @eins and @z
 The mechanical resonator of this experiment is a cantilever which is attached  only on one  side and can therefore freely oscillate. The vibrations of the cantilever can be driven by  a coil by changing the magnetic field with a certain frequency. A piezo element is connected to the cantilever which then amplifies the signal and can then be analyzed with Moku:Go. Moku:Go has input chanel 1 and 2 and output 1 and 2. In the Moku:Go application we are abe to change the driven frequency and then compare it with the frequency of coming from the piezo element. \
 
 #figure(
-  image("images/aufbau.png", width: 80%),
+  image("images/aufbau.png", width: 70%),
   caption: [
     The mechanical cantilever (i) mounted on a piezo element (ii) on a cylinder. This resulting signal get amplified by the amplifier (iii) and then read out with Moku:Go. The vibration can be driven magnetically with a coil (iv). @manual 
     
@@ -189,7 +189,7 @@ For the second sweep we looked at frequencies from $800 "Hz"$ to $820 "Hz"$ with
 
 For the ringdown, we used the LIA. We generated a signal of $810 "Hz"$ and connected it to the coil. The we turned the output off. We did this within the LIA software. By clicking the Out 2 button. This turns of the signal from the auxiliary output of the LIA. We then measured, how the Amplitude dropped off. We used the LIA polar representation to measure R. We used an amplitude of $10V_"pp"$ and a Low-Pass-Filter at $100 "Hz"$ and $24 "dB/octave"$. The Gain is at $0$. We again did two measurements. The first measurement has given:
 #figure(
-  image("images/ringdown1.png", width: 80%),
+  image("images/ringdown1.png", width: 70%),
 
   caption: [
     First ringdown data. We only displayed the relevant time window. R is the polar representation in the LIA.
@@ -198,7 +198,7 @@ For the ringdown, we used the LIA. We generated a signal of $810 "Hz"$ and conne
 
 The second measurement has given:
 #figure(
-  image("images/ringdown2.png", width: 80%),
+  image("images/ringdown2.png", width: 70%),
 
   caption: [
     Second ringdown data. We only displayed the relevant time window. R is the polar representation in the LIA.
@@ -407,14 +407,6 @@ $
 $
 And these values give the following plot:
 
-#figure(
-  image("images/ringdown1_fit.png", width: 80%),
-
-  caption: [
-    First ringdown data (blue). Datapoints considered for fit (green). Fit function (orange).
-  ],
-) <ringdown1_fit>
-
 The second ringdown has given the values:
 $
   Gamma &= (22.6 pm 0.1) "s"^(-1)
@@ -422,13 +414,35 @@ $
   x_0 &= (30 pm 2) 10^6 V
 $
 And these values give the following plot:
-#figure(
-  image("images/ringdown2_fit.png", width: 80%),
+#subpar.grid(
+  figure(
+    image(
+      "images/ringdown1_fit.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: [
+      First ringdown data (blue). Datapoints considered for fit (green). Fit function (orange).
+    ],
+  ), <ringdown1_fit>,
 
-  caption: [
-    Second ringdown data (blue). Datapoints considered for fit (green). Fit function (orange).
-  ],
-) <ringdown2_fit>
+  figure(
+    image(
+      "images/ringdown2_fit.png",
+      width: 100%,
+      height: 6cm,
+      fit: "contain",
+    ),
+    caption: [
+      Second ringdown data (blue). Datapoints considered for fit (green). Fit function (orange).
+    ],
+  ), <ringdown2_fit>,
+
+  columns: (1fr, 1fr),
+  gutter: 15pt,
+  align: top,
+)
 
 == Overview
 
@@ -436,64 +450,51 @@ All the results of the obtained values for $omega_0$ and $Gamma$ are listened in
 
 #figure(
   table(
-    columns: 3,
-    align: center + horizon,
-    inset: (x: 9pt, y: 8pt),
-    stroke: 0.4pt + gray.lighten(40%),
+    columns: (auto, auto, auto),
+    align: right + horizon,
+    inset: (x: 14pt, y: 6pt),
+    stroke: none,
+    fill: (_, row) => if row == 0 {
+      rgb("#E8EDF3")
+    } else if calc.odd(row) {
+      rgb("#F5F7FA")
+    },
 
-    [],
-    table.cell(fill: rgb("#E8EDF3"))[
-      *$omega_0$ [Hz]*
-    ],
-    table.cell(fill: rgb("#E8EDF3"))[
-      *$Gamma$ [$s^(-1)$]*
-    ],
+    table.header(
+      [],
+      [*$omega_0$ [Hz]*],
+      [*$Gamma$ [$s^(-1)$]*],
+    ),
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *manual amplitude*
-    ],
+    table.cell(align: left + horizon)[*manual amplitude*],
     [$808.96 pm 0.05$],
     [$99.9 pm 0.7$],
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *manual phase*
-    ],
+    table.cell(align: left + horizon)[*manual phase*],
     [$808 pm 1$],
     [$24 pm 3$],
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *sweep 1 amplitude*
-    ],
+    table.cell(align: left + horizon)[*sweep 1 amplitude*],
     [$810.168 pm 0.002$],
     [$19.44 pm 0.02$],
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *sweep 1 phase*
-    ],
+    table.cell(align: left + horizon)[*sweep 1 phase*],
     [$810.109 pm 0.002$],
     [$19.12 pm 0.03$],
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *sweep 2 amplitude*
-    ],
+    table.cell(align: left + horizon)[*sweep 2 amplitude*],
     [$810.0765 pm 0.0004$],
     [$19.334 pm 0.006$],
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *sweep 2 phase*
-    ],
+    table.cell(align: left + horizon)[*sweep 2 phase*],
     [$810.0608 pm 0.0006$],
     [$19.049 pm 0.007$],
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *ringdown 1*
-    ],
+    table.cell(align: left + horizon)[*ringdown 1*],
     [-],
     [$22.5 pm 0.1$],
 
-    table.cell(fill: rgb("#E8EDF3"))[
-      *ringdown 2*
-    ],
+    table.cell(align: left + horizon)[*ringdown 2*],
     [-],
     [$22.6 pm 0.1$],
   ),
@@ -523,11 +524,13 @@ Systematic errors in the frequency sweeps could also be that certain settings we
 In the ringdown data we noticed that both datasets have a small dip a bit under 0.5 volts. In ringdown 1 it is only 1 datapoint and in ringdown 2 it is 2 datapoints. We do not know why this is. Both ringdown experiments yield a higher result for $Gamma$ than the sweeps. It is possible that the current was not instantly cut off. This is also indicated by the ringdown curves. Namely that at the beginning in the drop off it is smooth and not instant. However this would make $Gamma$ go smaller and not bigger in the measurement. So this would create an opposite error, so this cannot be the explanation. Another source of error could be that we did not drive the oscillator at its exact resonance frequency. Close to resonance a small difference in frequency can already have a big effect on the measurement. In future experiments we would try to already do a bit of analysis before the ringdown, in order to determine a more accurate estimation of $omega_0$. Additionally it might be worth doing ringdown experiments with slightly different driving frequenciese. Again the settings of the LIA could also create some errors, as discussed in @disc_manual.
 
 = Conclusion
+In this experiment we tried to identify the resonance frequency of a give experimental setup. First by manually measuring multiple frequencies, we   got a good estimation of the resonance frequency, which was at about $(808 pm 1)$ Hz. In this we only had a limited amount of datapoints which leafs space for errors. In the second part we made a Frequency Sweep which measures a lot of datapoints and give therefore a more accurate description. We could more precisely determine the resonance frequency at $(810 pm 0.002)$ Hz. This value lies not in the margin of error of the previous result. We concluded that this could be due to human errors. At the same time we could measure the phase shift between the input and output signal attached to the Moku:Go. It has shown a shape that we expected. Roughly at the resonance frequency we had a phase-shift of $0^°$. \
+Since our setup doesn't work without friction.  We must have some dampening factor. This is what we tried to determine in the last part of the experiment. We made the ringdown experiment. In the Moku:Go application we turned off the driving frequency and observed the Intensity. The shape didn't match the theoretical calculation in case of when the riving frequency  shuts down immediately. We concluded that it takes some time for $F_0 cos(omega t) -> 0$. We therefore didn't consider all the datapoints namely only after the steep of the graphs resembled that of an exponential function. In the end we calculated the dampening factor at around $22.5 s^(-1)$. 
 
 
 
 
-#pagebreak()
+
 
 #bibliography("sources.bib")
 
@@ -687,4 +690,5 @@ In the ringdown data we noticed that both datasets have a small dip a bit under 
   ],
 )
 
-= Error Propagation
+= Uncertainties
+All the uncertainties were done by using the function SciPy_curve_fit @SciPy_curve_fit. In the first part when we manually measured the different frequencies we chose the argument ```python absolute_sigma=True```. In the other parts we could download a full data set and therefore had ```python absolute_sigma = False```.
